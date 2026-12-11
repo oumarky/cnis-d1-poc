@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Bloque le commit si gitleaks détecte un secret dans les fichiers indexés.
+command -v gitleaks >/dev/null 2>&1 || { echo "pre-commit : gitleaks absent, commit refusé (brew install gitleaks)"; exit 1; }
+if gitleaks git --pre-commit --staged --redact --no-banner >/dev/null 2>&1; then exit 0; fi
+if gitleaks protect --staged --redact --no-banner >/dev/null 2>&1; then exit 0; fi
+echo "pre-commit : gitleaks signale un secret (ou la commande a échoué). Commit refusé."; exit 1

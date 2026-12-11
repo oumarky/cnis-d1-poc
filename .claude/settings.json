@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(**/*.enc.*)",
+      "Read(~/.config/sops/age/**)",
+      "Edit(./.claude/**)",
+      "Edit(./scripts/checklist/**)",
+      "Edit(./.audit/**)",
+      "Write(./.audit/**)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(docker compose down -v*)",
+      "Bash(dbt run --full-refresh*)",
+      "Bash(make replay*)",
+      "Bash(make down-clean*)"
+    ],
+    "allow": [
+      "WebFetch(domain:hub.docker.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:docs.docker.com)",
+      "WebFetch(domain:clickhouse.com)",
+      "WebFetch(domain:docs.getdbt.com)",
+      "WebFetch(domain:docs.dagster.io)",
+      "WebFetch(domain:superset.apache.org)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

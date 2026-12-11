@@ -1,0 +1,15 @@
+# Modèle d'entrée du registre KPI. Copier vers kpi_registry/<id>.yml. Valeurs d'exemple uniquement.
+id: exemple_couverture_vaccinale
+version: 1
+libelle_fr: "Couverture vaccinale (exemple)"
+numerateur: "enfants vaccinés dans la période"
+denominateur: "enfants éligibles dans la période"
+desagregations: [region, district, mois]
+frequence: mensuelle
+seuils_alerte:
+  orange: 0.80
+  rouge: 0.60
+proprietaire: "equipe-data-cnis"
+classification: INTERNAL
+notes_de_changement:
+  - "v1 : création"

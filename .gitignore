@@ -1,0 +1,19 @@
+# Journal d'audit : sensible, jamais dans Git
+.audit/
+# Secrets : seuls les fichiers chiffrés *.enc.* peuvent être commités
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/*.enc.*
+!secrets/.gitkeep
+*.age
+keys.txt
+# Outils
+.venv/
+__pycache__/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.DS_Store
+reports/*.tmp
