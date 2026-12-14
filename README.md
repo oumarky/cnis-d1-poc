@@ -76,3 +76,4 @@ cnis-d1-poc/
 - Les contrôles `check-rls`, `check-quarantine`, `check-alert-latency` et `check-restore` sont des gabarits (résultat NON EXÉCUTÉ) :
   ils s'écrivent quand la brique correspondante existe. Les modifier se fait à la main, hors session d'agent.
 - `versions.env` : aucune version n’est inscrite de mémoire ; les tags reconstruits par l’éditeur font échouer `make verify-versions` jusqu’à revue.
+# cnis-d1-poc
