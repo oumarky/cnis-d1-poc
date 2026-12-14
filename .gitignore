@@ -17,3 +17,8 @@ dbt/logs/
 dbt/dbt_packages/
 .DS_Store
 reports/*.tmp
+# Copies du journal d'audit : sensibles elles aussi
+.audit*
+# Fichiers de travail locaux
+error.txt
+lancement/
