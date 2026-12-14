@@ -13,5 +13,5 @@
   garder `dbt-core` épinglé. L'épinglage n'a d'effet que lorsque les fichiers d'installation
   (Dockerfile ou requirements, à créer) reprennent ces valeurs.
 - Preuve : `make verify-versions` du 2026-12-14 : 20 OK, PASS ; `make check` sans échec (voir PROGRESS.md, S0.4).
-  Contraintes lues sur PyPI par cnis-researcher (PASS) et recoupées par cnis-lead. Installation réelle NON TESTÉE.
+  Contraintes lues sur PyPI par cnis-researcher (PASS) et recoupées par cnis-lead. Installation réelle testée le 2026-12-14 (Python 3.12.16) : `pip check` sans conflit ; l'exécution d'un projet dbt reste à tester.
   Commit : `step(S0.4)`.
