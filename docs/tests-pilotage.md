@@ -2,7 +2,7 @@
 
 Les hooks sont écrits avec des noms de champs attendus, pas confirmés. Ces tests les confirment dans une vraie session.
 
-- [ ] `make test-hooks` : 14 tests OK (filtrage, masquage, chaîne de hachage).
+- [ ] `make test-hooks` : 20 tests OK (filtrage, masquage, chaîne de hachage).
 - [ ] Lancer `AUDIT_DEBUG=1 claude`, exécuter une commande Bash simple, puis lire `.audit/raw-debug.jsonl` : confirmer les noms
       de champs (`session_id`, `hook_event_name`, `tool_name`, `tool_input.command`, `tool_response`, type d'agent) et corriger
       `.claude/hooks/audit-log.sh` si besoin (en dehors d'une session d'agent : le fichier est protégé en écriture pour les agents).

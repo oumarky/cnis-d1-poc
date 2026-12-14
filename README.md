@@ -12,7 +12,7 @@ cnis-d1-poc/
 ├── CLAUDE.md                 consignes permanentes : rôles, délégation, boucle de travail, sécurité
 ├── PROGRESS.md               avancement (écrit par cnis-lead seul), une preuve par étape validée
 ├── Makefile                  cibles rejouables : up, check, gates, bronze, silver, gold, replay
-├── versions.env              versions épinglées (vides tant qu'elles ne sont pas vérifiées)
+├── versions.env              versions épinglées, vérifiées avant écriture (make verify-versions)
 ├── .gitignore                exclut .audit/, .env*, secrets en clair
 ├── .githooks/pre-commit      gitleaks avant chaque commit
 ├── .claude/
@@ -48,7 +48,7 @@ cnis-d1-poc/
 2. **Placer le dossier** `cnis-d1-poc/` à l'emplacement de travail, par exemple `~/Projets/cnis-d1-poc`.
    Il doit être hors de tout dossier synchronisé (iCloud, Dropbox) pour ne pas répliquer le journal d'audit.
 3. **Préparer le dépôt** : `cd ~/Projets/cnis-d1-poc && ./scripts/setup.sh`.
-4. **Tester les hooks** : `make test-hooks`. Les 14 tests doivent être OK avant d'aller plus loin.
+4. **Tester les hooks** : `make test-hooks`. Les 20 tests doivent être OK avant d'aller plus loin.
 5. **Premier commit** : `git add -A && git commit -m "chore: socle agents, hooks et contrôles"`.
    Le pre-commit gitleaks s'exécute ; s'il bloque, lisez le message avant de contourner quoi que ce soit.
 6. **Protéger la branche principale** dans l'hébergeur Git (pull request obligatoire, approbation humaine, commits signés).
@@ -75,4 +75,4 @@ cnis-d1-poc/
 - Les noms de champs reçus par les hooks et le comportement des hooks dans les sous-agents sont à confirmer en session réelle.
 - Les contrôles `check-rls`, `check-quarantine`, `check-alert-latency` et `check-restore` sont des gabarits (résultat NON EXÉCUTÉ) :
   ils s'écrivent quand la brique correspondante existe. Les modifier se fait à la main, hors session d'agent.
-- `versions.env` est volontairement vide : aucune version n'a été inscrite de mémoire.
+- `versions.env` : aucune version n’est inscrite de mémoire ; les tags reconstruits par l’éditeur font échouer `make verify-versions` jusqu’à revue.
